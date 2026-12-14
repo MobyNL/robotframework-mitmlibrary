@@ -35,7 +35,7 @@ Every rule is addressed by an alias, matched the same way, and removed the same 
 pip install robotframework-mitmlibrary
 ```
 
-Requires Python 3.12 or newer, which is mitmproxy's own floor.
+Supports Python 3.12 to 3.15. 3.12 is mitmproxy's own floor.
 
 
 ## Usage

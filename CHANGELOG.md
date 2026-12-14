@@ -13,6 +13,12 @@ promise in the README.
 
 Nothing yet.
 
+## [1.0.1] - 2026-12-14
+
+### Added
+
+- Python 3.15 support.
+
 ## [1.0.0] - 2026-08-18
 
 1.0.0 reworks the keyword surface once, deliberately, and then freezes it: from this
@@ -133,5 +139,6 @@ Two behaviour changes come with it:
   module that reaches into mitmproxy's internals. This is internal, but it does move
   `MitmLibrary.STARTUP_TIMEOUT` and `MitmLibrary.SHUTDOWN_TIMEOUT` to that module.
 
-[Unreleased]: https://github.com/MobyNL/robotframework-mitmlibrary/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/MobyNL/robotframework-mitmlibrary/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/MobyNL/robotframework-mitmlibrary/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/MobyNL/robotframework-mitmlibrary/compare/v0.3.0...v1.0.0

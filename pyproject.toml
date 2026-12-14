@@ -1,6 +1,6 @@
 [tool.poetry]
 name = "robotframework-mitmlibrary"
-version = "1.0.0"
+version = "1.0.1"
 description = "A Robot Framework library for managing and manipulating HTTP requests and responses using a man-in-the-middle proxy approach. It allows blocking requests, customizing responses, adding delays, and more."
 authors = ["Mark <markmoberts@gmail.com>"]
 license = "MIT"
@@ -34,7 +34,7 @@ classifiers = [
 "Slack Channel" = "https://robotframework.slack.com/archives/C06M2J3J8AC"
 
 [tool.poetry.dependencies]
-python = ">=3.12,<3.15"
+python = ">=3.12,<3.16"
 mitmproxy = "^12.2.2"
 robotframework = "^7.1.1"
 
