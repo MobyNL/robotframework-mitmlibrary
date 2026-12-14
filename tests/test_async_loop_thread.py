@@ -52,6 +52,25 @@ class TestAsyncLoopThread(TestCase):
         self.assertFalse(self.thread.is_alive())
         self.assertTrue(self.thread.loop.is_closed())
 
+    def test_stop_cancels_tasks_that_are_still_pending(self):
+        """A proxy that failed to bind leaves mitmproxy's tasks behind. Closing the loop
+        under them made them fail later, on garbage collection, on the console."""
+        cancelled = []
+
+        async def forever():
+            try:
+                await asyncio.Event().wait()
+            except asyncio.CancelledError:
+                cancelled.append(True)
+                raise
+
+        self.thread.start()
+        future = asyncio.run_coroutine_threadsafe(forever(), self.thread.loop)
+        self.thread.stop()
+        self.assertEqual(cancelled, [True])
+        self.assertTrue(future.cancelled())
+        self.assertTrue(self.thread.loop.is_closed())
+
     def test_stop_is_idempotent(self):
         """The library stops the thread on shutdown, which a suite may trigger twice."""
         self.thread.start()
