@@ -11,7 +11,12 @@ promise in the README.
 
 ## [Unreleased]
 
-Nothing yet.
+### Fixed
+
+- After a proxy failed to start, for example on a port that was already in use, mitmproxy's
+  tasks were left pending when the library shut down. They later printed "Task was
+  destroyed but it is pending!" and, on Python 3.15, "Event loop is closed" tracebacks to
+  the console. Pending tasks are now cancelled before the event loop is closed.
 
 ## [1.0.1] - 2026-12-14
 
